@@ -99,6 +99,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   return (
     <section
+      data-theme-preserve
       className="relative w-full min-h-[540px] sm:min-h-[660px] lg:min-h-[760px] bg-[#0b0608] flex items-center overflow-hidden border-b border-[#200d14]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}

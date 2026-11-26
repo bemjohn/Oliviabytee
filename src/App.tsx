@@ -40,10 +40,30 @@ import {
 import { Check } from 'lucide-react';
 
 export type AppPage = 'home' | 'shop' | 'customizer' | 'provenance';
+export type StoreTheme = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'oliviabytee-theme';
+
+function getInitialTheme(): StoreTheme {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
 
 export default function App() {
   // Navigation: Active Page State (Multi-page architecture)
   const [activePage, setActivePage] = useState<AppPage>('home');
+  const [theme, setTheme] = useState<StoreTheme>(getInitialTheme);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Keep the selected theme for this session if storage is unavailable.
+    }
+  }, [theme]);
 
   // Currency: Locked to Nigerian Naira (NGN) as requested
   const [currency] = useState<Currency>('NGN');
@@ -295,7 +315,7 @@ export default function App() {
   const totalCartCount = cartItems.reduce((acc, it) => acc + it.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#0b0608] text-[#f5ede3] flex flex-col font-sans-luxury selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
+    <div data-theme={theme} className="min-h-screen bg-[#0b0608] text-[#f5ede3] flex flex-col font-sans-luxury selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
       
       {/* Toast Notification */}
       {toastMessage && (
@@ -309,6 +329,8 @@ export default function App() {
       <Navbar
         activePage={activePage}
         cartCount={totalCartCount}
+        theme={theme}
+        onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         onOpenCart={() => setIsBagOpen(true)}
         onNavigatePage={handleNavigatePage}
       />

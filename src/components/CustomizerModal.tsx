@@ -139,7 +139,7 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
         <div className="lg:w-5/12 bg-[#0e0508] p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#30161d]">
           <div>
             {/* Active Selected Preview Image */}
-            <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#180a0e] border border-[#d4af37]/20 shadow-inner mb-4">
+            <div data-theme-preserve className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#180a0e] border border-[#d4af37]/20 shadow-inner mb-4">
               <img
                 src={selectedImage}
                 alt={product.name}

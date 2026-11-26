@@ -127,6 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Oliviabytee on WhatsApp"
+                  data-social-link
                   className="w-9 h-9 rounded-xl bg-[#16080d] hover:bg-[#25D366]/20 border border-[#2d1219] hover:border-[#25D366]/60 text-[#c4b5b8] hover:text-[#25D366] flex items-center justify-center transition-all cursor-pointer shadow-md group"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
@@ -138,6 +139,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Oliviabytee on Instagram"
+                  data-social-link
                   className="w-9 h-9 rounded-xl bg-[#16080d] hover:bg-[#E1306C]/20 border border-[#2d1219] hover:border-[#E1306C]/60 text-[#c4b5b8] hover:text-[#E1306C] flex items-center justify-center transition-all cursor-pointer shadow-md group"
                 >
                   <Instagram className="w-4 h-4 transition-transform group-hover:scale-110" />
@@ -149,6 +151,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Oliviabytee on TikTok"
+                  data-social-link
                   className="w-9 h-9 rounded-xl bg-[#16080d] hover:bg-[#00f2fe]/15 border border-[#2d1219] hover:border-[#00f2fe]/60 text-[#c4b5b8] hover:text-[#f5ede3] flex items-center justify-center transition-all cursor-pointer shadow-md group"
                 >
                   <TikTokIcon className="w-4 h-4 transition-transform group-hover:scale-110" />

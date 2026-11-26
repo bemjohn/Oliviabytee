@@ -114,7 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 6. Bespoke Studio Editorial Workshop Banner */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[430px] flex flex-col justify-end p-8 sm:p-12 lg:p-16 border border-[#3b1722]/80 shadow-2xl group">
+        <div data-theme-preserve className="relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[430px] flex flex-col justify-end p-8 sm:p-12 lg:p-16 border border-[#3b1722]/80 shadow-2xl group">
           {/* Workshop Photographic Background */}
           <img
             src={workshopImage || "/assets/images/handcrafted_workshop_bg_1793994739332.jpg"}
@@ -177,6 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               )}
               target="_blank"
               rel="noreferrer"
+              data-theme-soft-shadow
               className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#180a0e]/90 hover:bg-[#261017] text-[#f5ede3] hover:text-[#d4af37] border border-[#d4af37]/40 hover:border-[#d4af37] font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-black/60 active:scale-95 text-center"
             >
               Book a Private Consultation
@@ -198,5 +199,3 @@ export const HomePage: React.FC<HomePageProps> = ({
     </div>
   );
 };
-
-

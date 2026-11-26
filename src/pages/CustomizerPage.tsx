@@ -117,7 +117,7 @@ export const CustomizerPage: React.FC<CustomizerPageProps> = ({
             <div className="bg-[#120609] border border-[#2e131b] rounded-3xl p-6 shadow-2xl relative overflow-hidden">
               
               {/* Product Photo with Badge Overlays */}
-              <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#180a0e] mb-6 border border-white/5">
+              <div data-theme-preserve className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#180a0e] mb-6 border border-white/5">
                 <img
                   src={selectedProduct.image}
                   alt={selectedProduct.name}

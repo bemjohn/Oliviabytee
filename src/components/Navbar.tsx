@@ -1,10 +1,13 @@
 import React, { useState, useRef } from 'react';
-import { ShoppingBag, Menu, X, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import { ShoppingBag, Menu, X, SlidersHorizontal, ChevronDown, Sun, Moon } from 'lucide-react';
 import { COLLECTION_ITEMS } from '../data/categories';
+import type { StoreTheme } from '../App';
 
 interface NavbarProps {
   activePage: string;
   cartCount: number;
+  theme: StoreTheme;
+  onToggleTheme: () => void;
   onOpenCart: () => void;
   onNavigatePage: (page: string, categoryFilter?: string) => void;
 }
@@ -12,6 +15,8 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activePage,
   cartCount,
+  theme,
+  onToggleTheme,
   onOpenCart,
   onNavigatePage,
 }) => {
@@ -40,6 +45,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleCollectionSelect = (filterId: string) => {
     handleNavClick('shop', filterId);
   };
+
+  const themeLabel = theme === 'dark' ? 'Light' : 'Dark';
+  const ThemeIcon = theme === 'dark' ? Sun : Moon;
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#0b0608]/90 backdrop-blur-md border-b border-[#200d14]">
@@ -151,6 +159,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Right Action: Cart Button */}
           <div className="flex items-center gap-3 shrink-0">
             <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-pressed={theme === 'light'}
+              aria-label={`Switch to ${themeLabel.toLowerCase()} theme`}
+              title={`Switch to ${themeLabel.toLowerCase()} theme`}
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/35 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#d4af37] transition-colors hover:bg-[#d4af37]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]"
+            >
+              <ThemeIcon className="w-3.5 h-3.5" />
+              <span>{themeLabel}</span>
+            </button>
+
+            <button
               onClick={onOpenCart}
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#d4af37] to-[#ba8d1d] hover:from-[#e5c158] hover:to-[#c89924] text-[#12070a] font-semibold text-xs tracking-wider transition-all transform active:scale-95 shadow-md shadow-[#d4af37]/20 cursor-pointer whitespace-nowrap"
             >
@@ -176,6 +196,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile Dropdown Menu with Expandable Collections */}
         {mobileMenuOpen && (
           <div className="md:hidden mt-3 p-3 rounded-2xl bg-[#14080c] border border-[#2e141b] shadow-2xl flex flex-col gap-1.5 animate-fade-in">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-pressed={theme === 'light'}
+              aria-label={`Switch to ${themeLabel.toLowerCase()} theme`}
+              className="w-full py-2.5 px-4 rounded-xl text-left text-xs font-semibold uppercase tracking-wider text-[#d4af37] border border-[#d4af37]/25 flex items-center gap-2 hover:bg-[#d4af37]/10 transition-colors"
+            >
+              <ThemeIcon className="w-4 h-4" />
+              <span>Switch to {themeLabel} Theme</span>
+            </button>
+
             <button
               onClick={() => handleNavClick('home')}
               className={`w-full py-2.5 px-4 rounded-xl text-left text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${

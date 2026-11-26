@@ -19,7 +19,7 @@ export const StylistAndQuizBanner: React.FC<StylistAndQuizBannerProps> = ({ onOp
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
           
           {/* LEFT PANEL: TEXT A STYLIST */}
-          <div className="relative rounded-2xl overflow-hidden min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-end p-8 sm:p-10 lg:p-12 border border-[#2e131b] group shadow-2xl transition-all duration-500 hover:border-[#d4af37]/50">
+          <div data-theme-preserve className="relative rounded-2xl overflow-hidden min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-end p-8 sm:p-10 lg:p-12 border border-[#2e131b] group shadow-2xl transition-all duration-500 hover:border-[#d4af37]/50">
             {/* Background Image: High-Fashion Atelier Stylist in Tailored Suit */}
             <img
               src="/assets/images/hero_right_straight_1793716394170.jpg"
@@ -67,7 +67,7 @@ export const StylistAndQuizBanner: React.FC<StylistAndQuizBannerProps> = ({ onOp
           </div>
 
           {/* RIGHT PANEL: TAKE OUR QUIZ */}
-          <div className="relative rounded-2xl overflow-hidden min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-end p-8 sm:p-10 lg:p-12 border border-[#2e131b] group shadow-2xl transition-all duration-500 hover:border-[#d4af37]/50">
+          <div data-theme-preserve className="relative rounded-2xl overflow-hidden min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-end p-8 sm:p-10 lg:p-12 border border-[#2e131b] group shadow-2xl transition-all duration-500 hover:border-[#d4af37]/50">
             {/* Background Image: Fingers holding raw hair & invisible HD lace on champagne silk */}
             <img
               src="/assets/images/hd_lace_frontal_1793713503183.jpg"

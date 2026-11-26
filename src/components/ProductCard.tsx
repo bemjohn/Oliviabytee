@@ -27,10 +27,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       : 'Hair Maintenance Kit';
 
   return (
-    <div className="group relative flex flex-col justify-between bg-[#13070a] rounded-2xl border border-[#30161d] hover:border-[#d4af37]/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/60">
+    <div data-product-card className="group relative flex flex-col justify-between bg-[#13070a] rounded-2xl border border-[#30161d] hover:border-[#d4af37]/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/60">
       
       {/* Top Image Showcase Container */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#180a0e]">
+      <div data-theme-preserve className="relative aspect-[4/5] overflow-hidden bg-[#180a0e]">
         <img
           src={product.image}
           alt={product.name}
@@ -47,7 +47,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
 
         {/* Donor Origin Overlay */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-[#f5ede3] bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 rounded-md opacity-90 group-hover:opacity-100 transition-opacity">
+        <div data-product-origin className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-[11px] text-[#f5ede3] bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 rounded-md opacity-90 group-hover:opacity-100 transition-opacity">
           <span className="truncate">{product.donorOrigin}</span>
           <div className="flex items-center gap-1 text-[#d4af37] text-[10px] font-mono-tabular shrink-0">
             <Star className="w-3 h-3 fill-[#d4af37]" />
@@ -76,7 +76,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Pricing and Action Strip */}
-        <div className="pt-3 border-t border-[#261016] flex items-center justify-between gap-3">
+        <div data-product-card-footer className="pt-3 border-t border-[#261016] flex items-center justify-between gap-3">
           <div>
             <div className="text-[10px] text-[#a59599] uppercase tracking-wider">
               {product.isCustomizableWig ? 'From' : 'Price'}
@@ -86,7 +86,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div data-product-card-actions className="flex items-center gap-2">
             {product.isCustomizableWig ? (
               <button
                 onClick={() => onOpenCustomizer(product)}
