@@ -2,9 +2,6 @@ import React, { useState } from 'react';
 import {
   Check,
   Instagram,
-  Sparkles,
-  ShieldCheck,
-  Package,
   Clock,
   Mail,
 } from 'lucide-react';
@@ -39,53 +36,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
   return (
     <footer className="bg-[#070305] border-t border-[#1e0c12] text-[#9e8e92] text-xs pt-14 sm:pt-16 pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        {/* 1. Luxury Trust & Craftsmanship Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 mb-12 border-b border-[#1c0b10]">
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#16080d] border border-[#d4af37]/35 flex items-center justify-center text-[#d4af37] shrink-0 shadow-lg shadow-black/40">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <h5 className="text-xs font-bold text-[#f5ede3] tracking-wide uppercase">
-                100% Single-Donor Raw Hair
-              </h5>
-              <p className="text-[11px] text-[#8c7d81]">
-                Unidirectional cuticles, zero synthetic fillers, 3+ years expected wear.
-              </p>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#16080d] border border-[#d4af37]/35 flex items-center justify-center text-[#d4af37] shrink-0 shadow-lg shadow-black/40">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div>
-              <h5 className="text-xs font-bold text-[#f5ede3] tracking-wide uppercase">
-                0.04mm Real Swiss HD Lace
-              </h5>
-              <p className="text-[11px] text-[#8c7d81]">
-                Graduated hairline with micro-bleached knots for an undetectable melt.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#16080d] border border-[#d4af37]/35 flex items-center justify-center text-[#d4af37] shrink-0 shadow-lg shadow-black/40">
-              <Package className="w-4 h-4" />
-            </div>
-            <div>
-              <h5 className="text-xs font-bold text-[#f5ede3] tracking-wide uppercase">
-                Signature Keepsake Box
-              </h5>
-              <p className="text-[11px] text-[#8c7d81]">
-                Delivered in a magnetic box with a pure silk satin bag & velvet grip.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Main 4-Column Balanced Grid */}
+        {/* Main 4-Column Balanced Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-[#1c0b10]">
           
           {/* Col 1: Brand & Socials (5 columns on desktop) */}
