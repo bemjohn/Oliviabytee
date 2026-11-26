@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { ShoppingBag, Menu, X, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import { COLLECTION_ITEMS } from '../data/categories';
 
 interface NavbarProps {
   activePage: string;
@@ -7,15 +8,6 @@ interface NavbarProps {
   onOpenCart: () => void;
   onNavigatePage: (page: string, categoryFilter?: string) => void;
 }
-
-const COLLECTION_ITEMS = [
-  { id: 'bone-straight', label: 'Bone Straight' },
-  { id: 'hair-donor', label: 'Hair Donor' },
-  { id: 'virgin-hair', label: 'Virgin Hair' },
-  { id: 'wig-dq', label: 'Wig DQ' },
-  { id: 'glueless-wigs', label: 'Glueless Wigs' },
-  { id: 'coils', label: 'Coils' },
-];
 
 export const Navbar: React.FC<NavbarProps> = ({
   activePage,
@@ -115,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Collections Dropdown Panel */}
               {collectionsDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-52 rounded-2xl bg-[#14080c]/98 border border-[#30161d] backdrop-blur-2xl shadow-2xl p-1.5 z-50 flex flex-col gap-1 ring-1 ring-[#d4af37]/25 animate-fade-in">
+                <div className="absolute top-full left-0 mt-2 w-60 max-h-[70vh] overflow-y-auto no-scrollbar rounded-2xl bg-[#14080c]/98 border border-[#30161d] backdrop-blur-2xl shadow-2xl p-1.5 z-50 flex flex-col gap-1 ring-1 ring-[#d4af37]/25 animate-fade-in">
                   {COLLECTION_ITEMS.map((item) => (
                     <button
                       key={item.id}
@@ -210,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {mobileCollectionsOpen && (
-                <div className="px-2 pb-2 pt-1 flex flex-col gap-1 border-t border-[#261016] bg-[#14080c]">
+                <div className="max-h-64 overflow-y-auto no-scrollbar px-2 pb-2 pt-1 flex flex-col gap-1 border-t border-[#261016] bg-[#14080c]">
                   {COLLECTION_ITEMS.map((item) => (
                     <button
                       key={item.id}

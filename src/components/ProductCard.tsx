@@ -17,6 +17,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onQuickAdd,
 }) => {
   const price = currency === 'NGN' ? product.basePriceNGN : product.basePriceUSD;
+  const categoryLabel =
+    product.category === 'wigs'
+      ? 'Single-Donor Hair Unit'
+      : product.category === 'frontals'
+      ? 'HD Lace Closure/Frontal'
+      : product.category === 'bundles'
+      ? 'Raw Bundles'
+      : 'Hair Maintenance Kit';
 
   return (
     <div className="group relative flex flex-col justify-between bg-[#13070a] rounded-2xl border border-[#30161d] hover:border-[#d4af37]/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/60">
@@ -27,6 +35,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           src={product.image}
           alt={product.name}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+          style={{ objectPosition: product.imagePosition ?? 'center' }}
           referrerPolicy="no-referrer"
         />
 
@@ -52,7 +61,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div>
           {/* Category kicker */}
           <div className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#d4af37]/80 mb-1">
-            {product.category === 'wigs' ? 'Raw Single-Donor Wig' : product.category === 'frontals' ? 'HD Swiss Frontal' : product.category === 'bundles' ? 'Raw Donor Bundles' : 'Hair Care & Elixir'}
+            {categoryLabel}
           </div>
 
           {/* Product Name */}

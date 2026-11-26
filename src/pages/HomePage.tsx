@@ -6,6 +6,7 @@ import { StylistAndQuizBanner } from '../components/StylistAndQuizBanner';
 import { HairQuizModal } from '../components/HairQuizModal';
 import { BrandPromiseSection } from '../components/BrandPromiseSection';
 import { Product, Currency } from '../types/store';
+import type { CategoryData } from '../data/categories';
 import { getWhatsAppUrl } from '../config/brand';
 import { ArrowRight } from 'lucide-react';
 
@@ -16,7 +17,7 @@ interface HomePageProps {
   onOpenCustomizerWithProduct: (product: Product) => void;
   onQuickAdd: (product: Product) => void;
   heroSlides?: any[];
-  categories?: any[];
+  categories?: CategoryData[];
   brandImages?: any[];
   workshopImage?: string;
 }
@@ -56,7 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         onOpenCustomizer={() => onNavigatePage('customizer')}
       />
 
-      {/* 2. Moving Circular Pictures & 6 Rectangular Category Cards */}
+      {/* 2. Moving Circular Pictures & Rectangular Collection Cards */}
       <PressAndCategoriesSection
         categories={categories}
         onSelectCategory={handleCategoryClick}
@@ -168,7 +169,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigatePage('shop')}
               className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#d4af37] to-[#b88c22] hover:from-[#e5c158] hover:to-[#c89924] text-[#12070a] font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-[#d4af37]/20 active:scale-95 cursor-pointer"
             >
-              Shop Raw Hair Wigs
+              Shop All Creations
             </button>
             <a
               href={getWhatsAppUrl(

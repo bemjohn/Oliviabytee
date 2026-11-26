@@ -1,5 +1,14 @@
 import { Product } from '../types/store';
 import { PRODUCTS } from '../data/catalog';
+import {
+  DEFAULT_CATEGORIES,
+  mergeCategoriesWithDefaults,
+  inferProductTags,
+  type CategoryData,
+} from '../data/categories';
+
+export { DEFAULT_CATEGORIES };
+export type { CategoryData };
 
 export interface HeroSlideData {
   id: number;
@@ -7,13 +16,6 @@ export interface HeroSlideData {
   titleItalic: string;
   image: string;
   primaryActionLabel: string;
-}
-
-export interface CategoryData {
-  id: string;
-  name: string;
-  image: string;
-  targetCategory?: string;
 }
 
 export interface BrandImageData {
@@ -50,45 +52,6 @@ export const DEFAULT_HERO_SLIDES: HeroSlideData[] = [
     titleItalic: 'Melted finish.',
     image: '/assets/images/hd_lace_frontal_1793713503183.jpg',
     primaryActionLabel: 'SHOP FRONTALS',
-  },
-];
-
-export const DEFAULT_CATEGORIES: CategoryData[] = [
-  {
-    id: 'bone-straight',
-    name: 'Bone Straight',
-    image: '/assets/products/client_quality_bone_straight.png',
-    targetCategory: 'bone-straight',
-  },
-  {
-    id: 'hair-donor',
-    name: 'Chestnut Straight',
-    image: '/assets/products/client_chestnut_bone_straight.png',
-    targetCategory: 'wigs',
-  },
-  {
-    id: 'virgin-hair',
-    name: 'Virgin Hair',
-    image: '/assets/images/virgin_raw_hair_1793882694919.jpg',
-    targetCategory: 'virgin-hair',
-  },
-  {
-    id: 'wig-dq',
-    name: 'Wig DQ',
-    image: '/assets/products/client_wig_dq_bodywave.png',
-    targetCategory: 'wig-dq',
-  },
-  {
-    id: 'glueless-wigs',
-    name: 'Glueless Wigs',
-    image: '/assets/products/client_glueless_bob_4x4.png',
-    targetCategory: 'glueless-wigs',
-  },
-  {
-    id: 'coils',
-    name: 'Coils',
-    image: '/assets/categories/collection_coils.jpg',
-    targetCategory: 'coils',
   },
 ];
 
@@ -135,8 +98,29 @@ const LEGACY_ASSET_PREFIXES: Array<[string, string]> = [
   ['/src/assets/products/', '/assets/products/'],
 ];
 
+// Renamed product photos. Stored browser/server records keep pointing at the
+// old file name, so they are mapped forward to the current asset.
+const LEGACY_ASSET_RENAMES: Record<string, string> = {
+  '/assets/products/client_wig_dq_bodywave.png':
+    '/assets/products/client_bodywave_unit.png',
+};
+
+// Product ids that were renamed by the client update. Stored records are
+// migrated so the storefront never shows a duplicate or retired product.
+const LEGACY_PRODUCT_IDS: Record<string, string> = {
+  'wig-dq-bodywave': 'wig-bodywave-glam',
+  'bundle-trio-raw': 'bundle-single-donor-studio',
+};
+
+// Copy that must never appear in the storefront (retired donor terminology).
+const LEGACY_COPY_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/Triple Donor/g, 'Single Donor'],
+  [/triple donor/g, 'single donor'],
+];
+
 export function normalizeAssetUrl(url: string | undefined): string {
   if (!url) return '';
+  if (LEGACY_ASSET_RENAMES[url]) return LEGACY_ASSET_RENAMES[url];
   for (const [legacyPrefix, stablePrefix] of LEGACY_ASSET_PREFIXES) {
     if (url.startsWith(legacyPrefix)) {
       return `${stablePrefix}${url.slice(legacyPrefix.length)}`;
@@ -145,14 +129,46 @@ export function normalizeAssetUrl(url: string | undefined): string {
   return url;
 }
 
+/** Replaces retired product copy with the current terminology. */
+function sanitizeLegacyCopy(value: string): string {
+  return LEGACY_COPY_REPLACEMENTS.reduce(
+    (result, [pattern, replacement]) => result.replace(pattern, replacement),
+    value
+  );
+}
+
 function normalizeProducts(products: Product[]): Product[] {
-  return products.map((product) => ({
-    ...product,
-    image: normalizeAssetUrl(product.image),
-    gallery: Array.isArray(product.gallery)
-      ? product.gallery.map((image) => normalizeAssetUrl(image))
-      : [],
-  }));
+  return products.map((product) => {
+    const defaultProduct = PRODUCTS.find(
+      (item) => item.id === (LEGACY_PRODUCT_IDS[product.id] ?? product.id)
+    );
+    const image = normalizeAssetUrl(product.image);
+    const normalized = {
+      ...product,
+      id: LEGACY_PRODUCT_IDS[product.id] ?? product.id,
+      name: sanitizeLegacyCopy(product.name),
+      tagline: sanitizeLegacyCopy(product.tagline),
+      description: sanitizeLegacyCopy(product.description),
+      donorOrigin: sanitizeLegacyCopy(product.donorOrigin),
+      texture: sanitizeLegacyCopy(product.texture),
+      badge: product.badge ? sanitizeLegacyCopy(product.badge) : product.badge,
+      image,
+      imagePosition:
+        product.imagePosition ??
+        (image === defaultProduct?.image ? defaultProduct.imagePosition : undefined),
+      gallery: Array.isArray(product.gallery)
+        ? product.gallery.map((image) => normalizeAssetUrl(image))
+        : [],
+      tags: Array.isArray(product.tags)
+        ? product.tags.map((tag) => sanitizeLegacyCopy(tag))
+        : [],
+    };
+
+    return {
+      ...normalized,
+      tags: inferProductTags(normalized),
+    };
+  });
 }
 
 function normalizeImageItems<T extends { image: string }>(items: T[]): T[] {
@@ -256,7 +272,9 @@ export function getStoredCategories(): CategoryData[] {
     const stored = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
     if (stored) {
       const parsed = JSON.parse(stored);
-      if (Array.isArray(parsed) && parsed.length > 0) return normalizeImageItems(parsed);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return mergeCategoriesWithDefaults(normalizeImageItems(parsed));
+      }
     }
   } catch (err) {
     console.warn('Failed to load stored categories', err);
@@ -351,7 +369,9 @@ export function importStoreBackupJSON(jsonString: string): boolean {
       saveStoredHeroSlides(normalizeImageItems(parsed.heroSlides));
     }
     if (parsed.categories && Array.isArray(parsed.categories)) {
-      saveStoredCategories(normalizeImageItems(parsed.categories));
+      saveStoredCategories(
+        mergeCategoriesWithDefaults(normalizeImageItems(parsed.categories))
+      );
     }
     if (parsed.brandImages && Array.isArray(parsed.brandImages)) {
       saveStoredBrandImages(normalizeImageItems(parsed.brandImages));
@@ -378,7 +398,9 @@ export function normalizeStoreData(data: StoreFullData): StoreFullData {
   return {
     products: Array.isArray(data.products) ? normalizeProducts(data.products) : [],
     heroSlides: Array.isArray(data.heroSlides) ? normalizeImageItems(data.heroSlides) : [],
-    categories: Array.isArray(data.categories) ? normalizeImageItems(data.categories) : [],
+    categories: Array.isArray(data.categories)
+      ? mergeCategoriesWithDefaults(normalizeImageItems(data.categories))
+      : [],
     brandImages: Array.isArray(data.brandImages) ? normalizeImageItems(data.brandImages) : [],
     workshopImage: normalizeAssetUrl(data.workshopImage),
   };
@@ -492,4 +514,3 @@ export async function resetServerStoreData(): Promise<boolean> {
     return false;
   }
 }
-

@@ -24,12 +24,14 @@ export interface Product {
   basePriceNGN: number;
   basePriceUSD: number;
   image: string;
+  imagePosition?: string;
   gallery: string[];
   description: string;
   donorOrigin: string;
   texture: string;
   isCustomizableWig: boolean;
   badge?: string;
+  tags?: string[];
   rating: number;
   reviewsCount: number;
 }

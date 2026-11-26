@@ -54,7 +54,7 @@ export const CustomizerPage: React.FC<CustomizerPageProps> = ({
   const laceOptions: { id: LaceType; name: string; desc: string }[] = [
     { id: 'hd_swiss', name: '0.04mm Invisible HD Swiss Lace', desc: 'Ultra-thin, zero-detectable melt for all skin tones' },
     { id: 'frontal_13x6', name: '13x6 Ear-to-Ear Full Frontal', desc: 'Deep side parting & versatile high updos' },
-    { id: 'frontal_13x4', name: '13x4 HD Swiss Frontal', desc: 'Full ear-to-ear natural hairline styling' },
+    { id: 'frontal_13x4', name: '13x4 HD Lace Frontal', desc: 'Full ear-to-ear natural hairline styling' },
     { id: 'closure_5x5', name: '5x5 HD Swiss Closure', desc: 'Glueless ready-to-wear with contoured edge' },
   ];
 

@@ -57,16 +57,24 @@ export const HairQuizModal: React.FC<HairQuizModalProps> = ({
   // Determine matched product based on texture choice
   const getMatchedProduct = (): Product => {
     if (answers.texture === 'straight') {
-      return products.find((p) => p.id === 'wig-empress-straight') || products[0];
+      return products.find((p) => p.id === 'wig-quality-straight') || products[0];
     }
     if (answers.texture === 'bodywave') {
-      return products.find((p) => p.id === 'wig-lekki-bodywave') || products[1];
+      return (
+        products.find((p) => p.id === 'wig-bodywave-glam') ||
+        products.find((p) => p.tags?.includes('bodywave-wigs')) ||
+        products[0]
+      );
     }
     if (answers.texture === 'coils') {
-      return products.find((p) => p.id === 'wig-heritage-kinky') || products[2];
+      return (
+        products.find((p) => p.id === 'wig-burmese-curls') ||
+        products.find((p) => p.tags?.includes('burmese-curls')) ||
+        products[0]
+      );
     }
     if (answers.texture === 'glueless') {
-      return products.find((p) => p.id === 'wig-glueless-couture') || products[0];
+      return products.find((p) => p.id === 'wig-glueless-bob') || products[0];
     }
     return products[0];
   };
@@ -143,7 +151,7 @@ Can you help me confirm the best specifications and place my order?`;
               {[
                 { id: 'straight', label: 'Bone Straight', desc: 'Silky glass press, sleek & flawless' },
                 { id: 'bodywave', label: 'Natural S-Waves', desc: 'Lekki luxe waves that bounce back' },
-                { id: 'coils', label: 'Heritage Coils (3C-4A)', desc: 'Regal crown volume & tight curls' },
+                { id: 'coils', label: 'Burmese Curls (3C-4A)', desc: 'Regal crown volume & tight curls' },
                 { id: 'glueless', label: 'Glueless Ready-to-Wear', desc: '30-second wear, zero glue or gel' },
               ].map((opt) => (
                 <button
@@ -216,7 +224,7 @@ Can you help me confirm the best specifications and place my order?`;
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               {[
-                { id: 'hd_swiss', label: '0.04mm HD Lace', desc: 'Melts undetectable into any melanin shade' },
+                { id: 'hd_swiss', label: 'HD Swiss Lace', desc: 'Ultra-fine 0.04mm lace melts undetectably into any melanin shade' },
                 { id: 'frontal_13x6', label: '13x6 Ear-to-Ear', desc: 'Maximum parting space & high ponytails' },
                 { id: 'glueless_strap', label: 'Piano Elastic Band', desc: '100% glueless, beginner-friendly wear' },
               ].map((opt) => (

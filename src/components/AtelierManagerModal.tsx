@@ -169,11 +169,18 @@ export const AtelierManagerModal: React.FC<AtelierManagerModalProps> = ({
     e.preventDefault();
     if (!editingProduct) return;
 
-    const updated = products.map((p) => (p.id === editingProduct.id ? editingProduct : p));
+    const cleanedProduct: Product = {
+      ...editingProduct,
+      tags: (editingProduct.tags || [])
+        .map((tag) => tag.trim())
+        .filter(Boolean),
+    };
+
+    const updated = products.map((p) => (p.id === cleanedProduct.id ? cleanedProduct : p));
     onUpdateProducts(updated);
     setIsEditingProductDetails(false);
     setSelectedProductId(null);
-    onShowToast(`Saved changes for ${editingProduct.name}.`);
+    onShowToast(`Saved changes for ${cleanedProduct.name}.`);
   };
 
   // 4. Handle Hero Slide Photo Upload
@@ -296,6 +303,7 @@ export const AtelierManagerModal: React.FC<AtelierManagerModalProps> = ({
       texture: 'Raw Bone Straight',
       isCustomizableWig: true,
       badge: 'New Arrival',
+      tags: ['bone-straight', 'single-donor-hair'],
       rating: 5.0,
       reviewsCount: 1,
     };
@@ -686,11 +694,38 @@ export const AtelierManagerModal: React.FC<AtelierManagerModalProps> = ({
                             onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value as any })}
                             className="w-full px-3 py-2 rounded-lg bg-[#0d0406] border border-[#2e141b] text-white focus:outline-none focus:border-[#d4af37]"
                           >
-                            <option value="wigs">Raw Hair Wigs (Customizable)</option>
-                            <option value="frontals">HD Swiss Frontals</option>
-                            <option value="bundles">Raw Donor Bundles</option>
-                            <option value="care">Hair Care & Elixirs</option>
+                            <option value="wigs">Custom Hair Unit (Wig)</option>
+                            <option value="frontals">HD Lace Closure/Frontal</option>
+                            <option value="bundles">Raw Bundles</option>
+                            <option value="care">Hair Maintenance Kit</option>
                           </select>
+                        </div>
+
+                        <div className="md:col-span-2">
+                          <label className="block text-[#a59599] mb-1 font-medium">
+                            Collection Tags (comma-separated)
+                          </label>
+                          <input
+                            type="text"
+                            value={(editingProduct.tags || []).join(', ')}
+                            onChange={(e) =>
+                              setEditingProduct({
+                                ...editingProduct,
+                                tags: e.target.value
+                                  .split(',')
+                                  .map((tag) => tag.trim()),
+                              })
+                            }
+                            placeholder="bodywave-wigs, single-donor-hair"
+                            className="w-full px-3 py-2 rounded-lg bg-[#0d0406] border border-[#2e141b] text-white focus:outline-none focus:border-[#d4af37]"
+                          />
+                          <p className="mt-1 text-[10px] text-[#8e7f83]">
+                            Used by shop filters. Examples: bone-straight, single-donor-hair,
+                            natural-straight-hair, bodywave-wigs, deepwave-wigs,
+                            vietnamese-bouncy-curls, pixie-curls, burmese-curls,
+                            frontals (HD Lace Closure/Frontal), glueless-wigs, coils,
+                            bundles, care (Hair Maintenance Kit).
+                          </p>
                         </div>
 
                         <div className="md:col-span-2">
@@ -954,7 +989,9 @@ export const AtelierManagerModal: React.FC<AtelierManagerModalProps> = ({
                       Collections & Category Card Pictures
                     </h3>
                     <p className="text-xs text-[#a59599]">
-                      Replace photos for each category card (Bone Straight, Wig DQ, Glueless Wigs, Coils, etc.).
+                      Replace photos for each collection card (Bone Straight, Bodywave Wigs,
+                      Vietnamese Bouncy Curls, Pixie Curls, Burmese Curls, HD Lace
+                      Closure/Frontal, etc.).
                     </p>
                   </div>
 
@@ -985,7 +1022,7 @@ export const AtelierManagerModal: React.FC<AtelierManagerModalProps> = ({
                               </button>
                             </div>
                           </div>
-                          <div className="text-xs font-bold text-[#f5ede3] text-center line-clamp-1">
+                          <div className="text-xs font-bold text-[#f5ede3] text-center line-clamp-2 min-h-[2rem]">
                             {cat.name}
                           </div>
                         </div>

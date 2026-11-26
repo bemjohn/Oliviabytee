@@ -3,74 +3,12 @@ import { Product, Currency } from '../types/store';
 import { ProductCard } from '../components/ProductCard';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { getWhatsAppUrl } from '../config/brand';
-import { SlidersHorizontal, Search, Filter, MessageCircle, ArrowRight } from 'lucide-react';
-
-const SHOP_CATEGORIES = [
-  { id: 'all', label: 'All Creations' },
-  { id: 'bone-straight', label: 'Bone Straight' },
-  { id: 'hair-donor', label: 'Hair Donor' },
-  { id: 'virgin-hair', label: 'Virgin Hair' },
-  { id: 'wig-dq', label: 'Wig DQ' },
-  { id: 'glueless-wigs', label: 'Glueless Wigs' },
-  { id: 'coils', label: 'Coils' },
-  { id: 'wigs', label: 'Raw Hair Wigs' },
-  { id: 'frontals', label: 'HD Swiss Frontals' },
-  { id: 'bundles', label: 'Raw Bundles' },
-  { id: 'care', label: 'Hair Care & Elixirs' },
-];
-
-function productMatchesCategory(product: Product, categoryId: string): boolean {
-  if (categoryId === 'all') return true;
-  if (categoryId === 'bone-straight') {
-    return (
-      product.texture.toLowerCase().includes('straight') ||
-      product.name.toLowerCase().includes('straight')
-    );
-  }
-  if (categoryId === 'hair-donor') {
-    return (
-      product.donorOrigin.toLowerCase().includes('donor') ||
-      product.name.toLowerCase().includes('donor')
-    );
-  }
-  if (categoryId === 'virgin-hair') {
-    return (
-      product.donorOrigin.toLowerCase().includes('virgin') ||
-      product.description.toLowerCase().includes('virgin') ||
-      product.category === 'bundles' ||
-      product.category === 'wigs'
-    );
-  }
-  if (categoryId === 'wig-dq') {
-    return (
-      product.isCustomizableWig ||
-      product.texture.toLowerCase().includes('drawn') ||
-      (product.badge ? product.badge.toLowerCase().includes('signature') : false)
-    );
-  }
-  if (categoryId === 'glueless-wigs') {
-    return (
-      product.name.toLowerCase().includes('glueless') ||
-      product.tagline.toLowerCase().includes('glueless') ||
-      product.description.toLowerCase().includes('glueless') ||
-      product.texture.toLowerCase().includes('glueless') ||
-      product.isCustomizableWig
-    );
-  }
-  if (categoryId === 'coils') {
-    return (
-      product.texture.toLowerCase().includes('curly') ||
-      product.texture.toLowerCase().includes('coils') ||
-      product.texture.toLowerCase().includes('coily') ||
-      product.texture.toLowerCase().includes('kinky') ||
-      product.name.toLowerCase().includes('curly') ||
-      product.name.toLowerCase().includes('coils') ||
-      product.name.toLowerCase().includes('kinky') ||
-      product.description.toLowerCase().includes('coils')
-    );
-  }
-  return product.category === categoryId;
-}
+import {
+  SHOP_CATEGORIES,
+  normalizeCategoryId,
+  productMatchesCategory,
+} from '../data/categories';
+import { SlidersHorizontal, Search } from 'lucide-react';
 
 interface ShopPageProps {
   products: Product[];
@@ -89,36 +27,41 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   onOpenGlobalCustomizer,
   initialCategory = 'all',
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string>(() =>
+    normalizeCategoryId(initialCategory)
+  );
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
   useEffect(() => {
     if (initialCategory) {
-      setSelectedCategory(initialCategory);
+      setSelectedCategory(normalizeCategoryId(initialCategory));
     }
   }, [initialCategory]);
 
   // Only render collection filters that have at least one matching piece.
-  // This prevents empty collections such as Coils from becoming dead ends.
+  // This prevents empty collections from becoming dead ends.
   const availableCategories = SHOP_CATEGORIES.filter(
     (category) =>
       category.id === 'all' || products.some((p) => productMatchesCategory(p, category.id))
   );
 
+  const normalizedSelectedCategory = normalizeCategoryId(selectedCategory);
   const effectiveCategory =
-    selectedCategory === 'all' ||
-    availableCategories.some((category) => category.id === selectedCategory)
-      ? selectedCategory
+    normalizedSelectedCategory === 'all' ||
+    availableCategories.some((category) => category.id === normalizedSelectedCategory)
+      ? normalizedSelectedCategory
       : 'all';
 
   // Filter products by category/collection and search
+  const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredProducts = products.filter((p) => {
     const matchesCategory = productMatchesCategory(p, effectiveCategory);
     const matchesSearch =
-      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.texture.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.donorOrigin.toLowerCase().includes(searchQuery.toLowerCase());
+      normalizedQuery.length === 0 ||
+      [p.name, p.texture, p.donorOrigin, p.description, ...(p.tags ?? [])]
+        .filter(Boolean)
+        .some((value) => String(value).toLowerCase().includes(normalizedQuery));
     return matchesCategory && matchesSearch;
   });
 
@@ -142,7 +85,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             The Oliviabytee Shop
           </h1>
           <p className="text-xs sm:text-sm text-[#b5a5a8] mt-3 font-sans-luxury leading-relaxed max-w-xl mx-auto">
-            100% single-donor raw hair units, Cambodian waves, invisible 0.04mm HD Swiss lace frontals, and handcrafted bundles finished by hand in our bespoke atelier.
+            100% single-donor raw hair units, bodywave and deepwave wigs, Vietnamese bouncy curls, pixie and Burmese curls, invisible 0.04mm HD lace closure/frontals, handcrafted raw bundles, and our hair maintenance kit — all finished by hand in our bespoke atelier.
           </p>
         </div>
 
@@ -150,12 +93,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         <div className="bg-[#14080c] border border-[#2b1218] rounded-2xl p-4 sm:p-5 mb-10 shadow-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           
           {/* Category Filter Tabs (Segmented Buttons) */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto pb-1 md:flex-1 md:pb-0 no-scrollbar">
             {availableCategories.map((cat) => {
               const isActive = effectiveCategory === cat.id;
               return (
                 <button
                   key={cat.id}
+                  type="button"
+                  aria-pressed={isActive}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2 rounded-lg text-xs font-medium tracking-wide transition-all whitespace-nowrap cursor-pointer ${
                     isActive
@@ -170,7 +115,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
 
           {/* Search & Sort Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {/* Search Input */}
             <div className="relative flex-1 md:w-56">
               <Search className="w-3.5 h-3.5 text-[#a59599] absolute left-3 top-1/2 -translate-y-1/2" />

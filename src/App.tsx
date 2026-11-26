@@ -134,6 +134,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Hidden admin trigger: open the Atelier Manager with ?atelier=admin in the URL.
+  // The manager is never linked from the public storefront.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('atelier') === 'admin') {
+      setIsAtelierOpen(true);
+    }
+  }, []);
+
   // Helper to sync all changes to the backend server
   const syncToBackend = (
     p = products,
@@ -347,12 +356,8 @@ export default function App() {
         )}
       </main>
 
-      {/* Luxury Footer with Atelier Manager Access */}
-      <Footer
-        onNavigatePage={handleNavigatePage}
-        onOpenCustomizer={() => handleNavigatePage('customizer')}
-        onOpenAtelier={() => setIsAtelierOpen(true)}
-      />
+      {/* Luxury Footer (public collections + customer care) */}
+      <Footer onNavigatePage={handleNavigatePage} />
 
       {/* Quick Customizer Modal (accessible from product cards across any page) */}
       <CustomizerModal

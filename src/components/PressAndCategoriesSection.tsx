@@ -1,19 +1,14 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import {
+  DEFAULT_CATEGORIES,
+  CIRCULAR_HIGHLIGHTS,
+  type CategoryData,
+  type CircularHighlight,
+} from '../data/categories';
 
-export interface CategoryItem {
-  id: string;
-  name: string;
-  image: string;
-  targetCategory?: string;
-}
-
-export interface CircularHighlight {
-  id: string;
-  title: string;
-  image: string;
-  targetCategory?: string;
-}
+export type CategoryItem = CategoryData;
+export type { CircularHighlight };
 
 interface PressAndCategoriesSectionProps {
   onSelectCategory?: (category: CategoryItem) => void;
@@ -22,99 +17,14 @@ interface PressAndCategoriesSectionProps {
   categories?: CategoryItem[];
 }
 
-// 1. Moving Circular Picture Highlights at the Top (Replaces moving text)
-const CIRCULAR_HIGHLIGHTS: CircularHighlight[] = [
-  {
-    id: 'h-straight',
-    title: 'Bone Straight',
-    image: '/assets/products/client_quality_bone_straight.png',
-    targetCategory: 'bone-straight',
-  },
-  {
-    id: 'h-bodywave',
-    title: 'Wig DQ Waves',
-    image: '/assets/products/client_wig_dq_bodywave.png',
-    targetCategory: 'wig-dq',
-  },
-  {
-    id: 'h-short',
-    title: 'Glueless Bob',
-    image: '/assets/products/client_glueless_bob_4x4.png',
-    targetCategory: 'glueless-wigs',
-  },
-  {
-    id: 'h-color',
-    title: 'Chestnut Brown',
-    image: '/assets/products/client_chestnut_bone_straight.png',
-    targetCategory: 'wigs',
-  },
-  {
-    id: 'h-hdlace',
-    title: '0.04mm HD Lace',
-    image: '/assets/images/hd_lace_frontal_1793713503183.jpg',
-    targetCategory: 'frontals',
-  },
-  {
-    id: 'h-kinky',
-    title: 'Heritage Coils',
-    image: '/assets/images/hero_kinky_curly_1793714596835.jpg',
-    targetCategory: 'wigs',
-  },
-  {
-    id: 'h-bundles',
-    title: 'Raw Bundles',
-    image: '/assets/categories/cat_hair_extensions.jpg',
-    targetCategory: 'bundles',
-  },
-];
-
-// 2. The Collection Cards in Rectangular Frames (Expanded Grand Portrait Showcase)
-const CATEGORIES: CategoryItem[] = [
-  {
-    id: 'bone-straight',
-    name: 'Bone Straight',
-    image: '/assets/products/client_quality_bone_straight.png',
-    targetCategory: 'bone-straight',
-  },
-  {
-    id: 'hair-donor',
-    name: 'Chestnut Straight',
-    image: '/assets/products/client_chestnut_bone_straight.png',
-    targetCategory: 'wigs',
-  },
-  {
-    id: 'virgin-hair',
-    name: 'Virgin Hair',
-    image: '/assets/images/virgin_raw_hair_1793882694919.jpg',
-    targetCategory: 'virgin-hair',
-  },
-  {
-    id: 'wig-dq',
-    name: 'Wig DQ',
-    image: '/assets/products/client_wig_dq_bodywave.png',
-    targetCategory: 'wig-dq',
-  },
-  {
-    id: 'glueless-wigs',
-    name: 'Glueless Wigs',
-    image: '/assets/products/client_glueless_bob_4x4.png',
-    targetCategory: 'glueless-wigs',
-  },
-  {
-    id: 'coils',
-    name: 'Coils',
-    image: '/assets/categories/collection_coils.jpg',
-    targetCategory: 'coils',
-  },
-];
-
 export const PressAndCategoriesSection: React.FC<PressAndCategoriesSectionProps> = ({
   onSelectCategory,
   onSelectHighlight,
   onViewAllCategories,
   categories,
 }) => {
-  const activeCategories = categories && categories.length > 0 ? categories : CATEGORIES;
+  const activeCategories =
+    categories && categories.length > 0 ? categories : DEFAULT_CATEGORIES;
   return (
     <section className="w-full bg-[#0b0608] border-b border-[#200d14] overflow-hidden pt-4 sm:pt-6 pb-14 sm:pb-20">
       
@@ -140,6 +50,7 @@ export const PressAndCategoriesSection: React.FC<PressAndCategoriesSectionProps>
                       src={item.image}
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      style={{ objectPosition: item.imagePosition ?? 'center' }}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-black/30 pointer-events-none" />
@@ -164,6 +75,7 @@ export const PressAndCategoriesSection: React.FC<PressAndCategoriesSectionProps>
                       src={item.image}
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      style={{ objectPosition: item.imagePosition ?? 'center' }}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-black/30 pointer-events-none" />
@@ -178,7 +90,7 @@ export const PressAndCategoriesSection: React.FC<PressAndCategoriesSectionProps>
         </div>
       </div>
 
-      {/* 2. Grand Editorial Collection Showcase - 3-Column Grid Extending Downwards with Extra-Wide & Tall Portrait Pictures */}
+      {/* 2. Grand Editorial Collection Showcase - Responsive Grid Extending Downwards with Extra-Wide & Tall Portrait Pictures */}
       <div className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         
         {/* Section Header: Signature Collections */}
@@ -212,6 +124,7 @@ export const PressAndCategoriesSection: React.FC<PressAndCategoriesSectionProps>
                   src={cat.image}
                   alt={cat.name}
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  style={{ objectPosition: cat.imagePosition ?? 'center top' }}
                   loading="lazy"
                 />
                 
@@ -220,7 +133,7 @@ export const PressAndCategoriesSection: React.FC<PressAndCategoriesSectionProps>
               </div>
 
               {/* Bold Category Name Underneath */}
-              <span className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-xl font-sans font-bold tracking-[0.16em] uppercase text-[#f5ede3] group-hover:text-[#d4af37] transition-colors text-center block w-full drop-shadow">
+              <span className="mt-4 sm:mt-5 min-h-[2.5rem] sm:min-h-[3rem] text-base sm:text-lg lg:text-xl font-sans font-bold tracking-[0.16em] uppercase text-[#f5ede3] group-hover:text-[#d4af37] transition-colors text-center block w-full leading-tight drop-shadow">
                 {cat.name}
               </span>
             </button>

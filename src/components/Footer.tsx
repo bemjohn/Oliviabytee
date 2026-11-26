@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Check,
-  Lock,
   Instagram,
   Sparkles,
   ShieldCheck,
@@ -17,24 +16,12 @@ import { BRAND, getMailtoUrl, getWhatsAppUrl } from '../config/brand';
 const WHATSAPP_INQUIRY_URL = getWhatsAppUrl(
   'Hello Oliviabytee, I have an inquiry regarding custom hair'
 );
-const WHATSAPP_FITTING_URL = getWhatsAppUrl(
-  'Hello Oliviabytee, I would like to book a 1-on-1 virtual fitting and consultation'
-);
-const WHATSAPP_COLOR_MATCH_URL = getWhatsAppUrl(
-  'Hello Oliviabytee, I need custom color and texture matching for a wig'
-);
 
 interface FooterProps {
-  onNavigatePage: (page: string) => void;
-  onOpenCustomizer: () => void;
-  onOpenAtelier?: () => void;
+  onNavigatePage: (page: string, categoryFilter?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({
-  onNavigatePage,
-  onOpenCustomizer,
-  onOpenAtelier,
-}) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
   const [emailInput, setEmailInput] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isCapSizingOpen, setIsCapSizingOpen] = useState(false);
@@ -192,31 +179,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2.5 text-xs">
               <li>
                 <button
-                  onClick={() => onNavigatePage('shop')}
-                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
-                >
-                  All Creations
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigatePage('customizer')}
-                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
-                >
-                  Bespoke Studio
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigatePage('provenance')}
-                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
-                >
-                  Raw Hair Heritage
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigatePage('shop')}
+                  onClick={() => onNavigatePage('shop', 'bone-straight')}
                   className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
                 >
                   Bone Straight Wigs
@@ -224,10 +187,98 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigatePage('shop')}
+                  onClick={() => onNavigatePage('shop', 'single-donor-hair')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Single Donor Hair
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'natural-straight-hair')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Natural Straight Hair
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'bodywave-wigs')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Bodywave Wigs
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'deepwave-wigs')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Deepwave Wigs
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'vietnamese-bouncy-curls')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Vietnamese Bouncy Curls
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'pixie-curls')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Pixie Curls
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'burmese-curls')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Burmese Curls
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'coils')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Coils
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'frontals')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  HD Lace Closure/Frontal
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'glueless-wigs')}
                   className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
                 >
                   Glueless Bob Units
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'bundles')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Raw Bundles
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigatePage('shop', 'care')}
+                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer"
+                >
+                  Hair Maintenance Kit
                 </button>
               </li>
             </ul>
@@ -256,35 +307,6 @@ export const Footer: React.FC<FooterProps> = ({
                   className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors cursor-pointer text-left"
                 >
                   Cap Measurement & Sizing Guide
-                </button>
-              </li>
-              <li>
-                <a
-                  href={WHATSAPP_FITTING_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors"
-                >
-                  Book Virtual Lace Fitting
-                </a>
-              </li>
-              <li>
-                <a
-                  href={WHATSAPP_COLOR_MATCH_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#b5a5a8] hover:text-[#f3e5ab] transition-colors"
-                >
-                  Custom Color & Shade Match
-                </a>
-              </li>
-              <li className="pt-2 border-t border-[#220c13]">
-                <button
-                  type="button"
-                  onClick={onOpenAtelier}
-                  className="text-[#d4af37]/90 hover:text-[#f3e5ab] transition-colors cursor-pointer text-[11px] font-semibold"
-                >
-                  Atelier Manager (Upload Pictures)
                 </button>
               </li>
             </ul>
@@ -358,14 +380,6 @@ export const Footer: React.FC<FooterProps> = ({
             >
               Contact
             </a>
-            <span>·</span>
-            <button
-              onClick={onOpenAtelier}
-              className="hover:text-[#d4af37] text-[#a59599] transition-colors cursor-pointer inline-flex items-center gap-1"
-            >
-              <Lock className="w-3 h-3 text-[#d4af37]" />
-              <span>Studio Manager</span>
-            </button>
           </div>
         </div>
 
